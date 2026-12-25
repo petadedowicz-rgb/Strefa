@@ -1,0 +1,19 @@
+name: strefy
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Rozpakuj
+        run: unzip -o Strefy-plugin.zip -d strefy
+      - name: Buduj
+        run: mvn -B -f strefy/s/pom.xml package
+      - uses: actions/upload-artifact@v5
+        with:
+          name: Strefy
+          path: strefy/s/target/*.jar
